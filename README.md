@@ -2,6 +2,12 @@
 
 Strangers split one bulk purchase, and nobody has to hold the money.
 
+**Try it: [kajora-pools.onrender.com](https://kajora-pools.onrender.com)** (free hosting, so
+the first visit can take about a minute to wake up)
+
+Open **Half a cow**, lock a share, then use the **Demo** buttons to have the others play
+their part. It takes about a minute and needs no wallet, no XLM and no real money.
+
 Half a cow costs less per kilo than two kilos of beef, but buying it means
 finding other buyers and trusting one of them with everyone's cash. Kajora Pools
 puts that cash in a Soroban contract on Stellar instead.
@@ -44,7 +50,8 @@ Built for Stellar Hacks: Full Orbit (December 2026).
 
 ## How to run
 
-You need Node 22.12 or later. Nothing else.
+The live link above is the quickest way. To run your own copy you need Node 22.12 or
+later, and nothing else.
 
 ```sh
 npm install
