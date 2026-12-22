@@ -86,13 +86,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
     let stopped = false;
     let timer: ReturnType<typeof setTimeout>;
     const tick = async () => {
-      if (!document.hidden) await load(false).catch(() => {}); // the next tick tries again
-      if (!stopped) timer = setTimeout(tick, REFRESH_MS);
+      clearTimeout(timer);
+      await load(false).catch(() => {}); // the next tick tries again
+      if (!stopped && !document.hidden) timer = setTimeout(tick, REFRESH_MS);
+    };
+    // A background tab loads once, then rests until someone looks at it.
+    const onShow = () => {
+      if (!document.hidden) tick();
     };
     tick();
+    document.addEventListener("visibilitychange", onShow);
     return () => {
       stopped = true;
       clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onShow);
     };
   }, [load]);
 

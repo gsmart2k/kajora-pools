@@ -7,6 +7,8 @@ Strangers split one bulk purchase, and nobody has to hold the money.
 **Try it: [kajora-pools.onrender.com](https://kajora-pools.onrender.com)** (free hosting, so
 the first visit can take about a minute to wake up)
 
+**Watch it: [50-second video](https://youtu.be/sqYh-ez2kIY)**
+
 Open **Half a cow**, lock a share, then use the **Demo** buttons to have the others play
 their part. It takes about a minute and needs no wallet, no XLM and no real money.
 
