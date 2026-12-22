@@ -9,6 +9,8 @@ import { createDemo } from "./demo.mjs";
 import { UserError } from "./errors.mjs";
 
 const BOARD_FRESH_MS = 4000;
+/** How long the last good view may stand in while testnet is having trouble. */
+const BOARD_STALE_MS = 120_000;
 const RESTOCK_EVERY_MS = 60_000;
 const MAX_BODY = 200_000;
 const LIMITS = { "/api/welcome": 20, default: 120 }; // per visitor per minute
@@ -31,7 +33,9 @@ export function createApp({ chain, record }) {
       })
       .catch((error) => {
         board.loading = null;
-        throw error;
+        if (fresh || Date.now() - board.at > BOARD_STALE_MS) throw error;
+        console.warn("Showing the last good view:", error?.message);
+        return board.pools;
       });
     return board.loading;
   };

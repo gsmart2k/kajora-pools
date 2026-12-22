@@ -3,6 +3,7 @@
 
 import { createHash } from "node:crypto";
 import {
+  Account,
   Address,
   Asset,
   Operation,
@@ -21,6 +22,7 @@ import {
   send,
   server,
   staleSequence,
+  steady,
   submit,
 } from "../lib/testnet.mjs";
 import { callOperation, isUserCall, readCall } from "../shared/calls.mjs";
@@ -65,7 +67,8 @@ export function createChain({ people, record }) {
   async function readEntries(keys) {
     const found = new Map();
     for (let i = 0; i < keys.length; i += KEYS_PER_READ) {
-      const { entries } = await server.getLedgerEntries(...keys.slice(i, i + KEYS_PER_READ));
+      const page = keys.slice(i, i + KEYS_PER_READ);
+      const { entries } = await steady(() => server.getLedgerEntries(...page));
       for (const entry of entries) {
         found.set(entry.key.toXdr("base64"), scValToNative(entry.val.value.val));
       }
@@ -78,7 +81,7 @@ export function createChain({ people, record }) {
       .addOperation(callOperation(contractId, method, args))
       .setTimeout(300)
       .build();
-    const simulation = await server.simulateTransaction(tx);
+    const simulation = await steady(() => server.simulateTransaction(tx));
     if (rpc.Api.isSimulationError(simulation)) throw explainSimulation(simulation.error);
     return { tx, simulation };
   }
@@ -98,7 +101,8 @@ export function createChain({ people, record }) {
   };
 
   async function poolCount() {
-    const account = await server.getAccount(people.sponsor.publicKey());
+    // Only a simulation, so the account's real sequence number doesn't matter.
+    const account = new Account(people.sponsor.publicKey(), "0");
     const { simulation } = await simulateCall(account, "pool_count", {});
     return Number(scValToNative(simulation.result.retval));
   }
@@ -154,7 +158,7 @@ export function createChain({ people, record }) {
      */
     async welcome(address) {
       try {
-        await server.getAccount(address);
+        await steady(() => server.getAccount(address), { attempts: 2 });
       } catch (error) {
         if (!isMissingAccount(error)) throw error;
         await inTurn("sponsor", () =>
@@ -188,7 +192,7 @@ export function createChain({ people, record }) {
 
     /** Builds a user's contract call, ready for them to check and sign. */
     async prepare(address, method, args) {
-      const account = await server.getAccount(address).catch((error) => {
+      const account = await steady(() => server.getAccount(address)).catch((error) => {
         throw isMissingAccount(error) ? new UserError("Sign in first.", 401) : error;
       });
       const { tx, simulation } = await simulateCall(account, method, args);
@@ -217,7 +221,7 @@ export function createChain({ people, record }) {
     /** A contract call made and paid for by one of the house accounts. */
     house(name, method, args) {
       return inTurn(name, async () => {
-        const account = await server.getAccount(people[name].publicKey());
+        const account = await steady(() => server.getAccount(people[name].publicKey()));
         await simulateCall(account, method, args); // plain-language errors
         return submit(people[name], [callOperation(contractId, method, args)], { soroban: true });
       });

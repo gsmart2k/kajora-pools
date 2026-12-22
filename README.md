@@ -141,7 +141,7 @@ A different Rust build can produce a different wasm hash from the committed file
 at the exact deadline, missing signatures, and a randomized run of 3,000 calls that checks
 after each one that the contract holds exactly what it owes.
 
-`npm test` runs 8 tests of the server and the shared code, including which transactions the
+`npm test` runs 9 tests of the server and the shared code, including which transactions the
 sponsor refuses to pay for and which ones the browser refuses to sign.
 
 ## License

@@ -128,6 +128,21 @@ test("demo helpers refuse pools that belong to real people", async () => {
   assert.equal(answer.status, 403);
 });
 
+test("a short network failure doesn't empty the market", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.now() });
+  const chain = createFakeChain();
+  const handle = createApp({ chain, record: {} });
+  const look = () => handle(new Request("http://test/api/pools"));
+  await look();
+  chain.readPools = async () => {
+    throw new Error("preflight queue full; retry later");
+  };
+  t.mock.timers.tick(10_000);
+  assert.equal((await look()).status, 200);
+  t.mock.timers.tick(200_000);
+  assert.equal((await look()).status, 500);
+});
+
 test("bad requests get a clear answer", async () => {
   const w = world();
   assert.equal((await w.ask("/api/nothing")).status, 404);
