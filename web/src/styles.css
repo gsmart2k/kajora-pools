@@ -56,12 +56,45 @@ button {
 .small {
   font-size: 15px;
 }
-.goods {
-  display: block;
-  overflow: visible;
+
+/* One ticket per share. Colours come from the pool's signboard. */
+.shares {
+  flex: none;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 4px;
+  width: 42%;
+  height: 104px;
 }
-.piece {
-  transition: fill 0.35s;
+.shares.big {
+  gap: 6px;
+  width: 100%;
+  height: 236px;
+  margin: 22px 0 16px;
+  font-size: 18px;
+}
+.share {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--empty);
+  font-weight: 800;
+  transition: background-color 0.35s;
+  -webkit-mask: radial-gradient(circle var(--notch-size, 5px) at 50% 0, transparent 97%, #000) 0 0 / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch-size, 5px) at 50% 100%, transparent 97%, #000) 0 100% / 100% 51% no-repeat;
+  mask: radial-gradient(circle var(--notch-size, 5px) at 50% 0, transparent 97%, #000) 0 0 / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch-size, 5px) at 50% 100%, transparent 97%, #000) 0 100% / 100% 51% no-repeat;
+}
+.shares.big .share {
+  --notch-size: 9px;
+}
+.share.taken {
+  background: var(--taken);
+  color: var(--on-taken);
+}
+.share.mine {
+  background: var(--mine);
+  color: var(--on-mine);
 }
 
 /* Shared pieces */
@@ -317,34 +350,46 @@ code {
   font-size: 54px;
   line-height: 0.82;
 }
-.stall .goods {
-  flex: none;
-  width: 42%;
-  max-height: 128px;
-}
-.stall.sack .goods {
-  width: 32%;
-}
-.cow {
+.red {
+  --empty: #4e070b;
+  --taken: var(--mango);
+  --on-taken: var(--ink);
+  --mine: var(--white);
+  --on-mine: var(--ink);
   background: var(--blood);
   color: var(--white);
 }
-.sack {
+.mango {
+  --empty: #d98e00;
+  --taken: var(--blood);
+  --on-taken: var(--white);
+  --mine: var(--white);
+  --on-mine: var(--ink);
   background: var(--mango);
   color: var(--ink);
 }
-.basket {
+.white {
+  --empty: #d5e2dc;
+  --taken: var(--leaf);
+  --on-taken: var(--white);
+  --mine: var(--mango);
+  --on-mine: var(--ink);
   background: var(--white);
   color: var(--leaf);
 }
-.crate {
+.green {
+  --empty: #07362a;
+  --taken: var(--mango);
+  --on-taken: var(--ink);
+  --mine: var(--white);
+  --on-mine: var(--ink);
   background: #0f5e47;
   color: var(--white);
 }
-.cow + .cow,
-.sack + .sack,
-.basket + .basket,
-.crate + .crate {
+.red + .red,
+.mango + .mango,
+.white + .white,
+.green + .green {
   border-top: 3px solid var(--leaf);
 }
 .board-empty {
@@ -384,11 +429,11 @@ code {
 .awning .plain-stripe {
   fill: var(--white);
 }
-.sack .awning .dyed,
-.basket .awning .dyed {
+.mango .awning .dyed,
+.white .awning .dyed {
   fill: var(--blood);
 }
-.basket .awning .plain-stripe {
+.white .awning .plain-stripe {
   fill: var(--mango);
 }
 .pool-art {
@@ -398,11 +443,6 @@ code {
   margin: 8px 0 12px;
   font-size: min(calc((100vw - 40px) / var(--letters) * 2.45), 112px);
   line-height: 0.82;
-}
-.pool-art .goods {
-  width: 100%;
-  height: 246px;
-  margin: 22px 0 14px;
 }
 .tally > span:first-child {
   display: flex;
@@ -419,8 +459,8 @@ code {
   font-size: 72px;
   line-height: 0.8;
 }
-.pool.cow .tally .sign,
-.pool.crate .tally .sign {
+.pool.red .tally .sign,
+.pool.green .tally .sign {
   color: var(--mango);
 }
 .counter {
@@ -431,7 +471,7 @@ code {
   background: var(--white);
   color: var(--ink);
 }
-.pool.basket .counter {
+.pool.white .counter {
   border-top: 3px solid var(--leaf);
 }
 .deadline {
@@ -506,10 +546,6 @@ code {
 .ticket-facts > div {
   display: grid;
   gap: 2px;
-}
-.bull {
-  flex: none;
-  fill: var(--mango);
 }
 .stub {
   --edge: 0%;
@@ -683,9 +719,6 @@ summary {
   .stall-words .sign {
     font-size: min(7vw, 96px);
   }
-  .stall .goods {
-    max-height: 24dvh;
-  }
   .pool {
     display: grid;
     grid-template-columns: 7fr minmax(400px, 5fr);
@@ -704,16 +737,10 @@ summary {
   .pool-art h1 {
     font-size: min(calc(52vw / var(--letters) * 2.3), 150px);
   }
-  .pool-art .goods {
-    flex: 1;
-    height: auto;
-    min-height: 260px;
-    max-height: 48dvh;
-  }
   .counter {
     padding: 40px 44px 96px;
   }
-  .pool.basket .counter {
+  .pool.white .counter {
     border-top: 0;
     border-left: 3px solid var(--leaf);
   }
@@ -726,7 +753,7 @@ summary {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .piece,
+  .share,
   .stub {
     transition: none;
   }

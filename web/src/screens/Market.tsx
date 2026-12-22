@@ -1,9 +1,9 @@
 import { phaseOf } from "../../../shared/pools.mjs";
-import { Goods, kindOf } from "../art/Goods";
 import { useApp } from "../lib/app-state";
 import { money, plural, splitTitle } from "../lib/format";
 import type { Member, Pool } from "../lib/types";
 import { AccountBar } from "../ui/parts";
+import { Shares, lookOf } from "../ui/Shares";
 
 const UNSETTLED = new Set<Member["state"]>(["locked", "disputed"]);
 const STATUS: Record<string, string> = {
@@ -72,11 +72,10 @@ export function Market() {
 function Board({ pool, mine, now }: { pool: Pool; mine: string | null; now: number }) {
   const phase = phaseOf(pool, now);
   const [name] = splitTitle(pool.title);
-  const kind = kindOf(pool.title);
   const own = pool.members.find((member) => member.buyer === mine)?.shares ?? 0;
   const left = pool.shares - pool.sold;
   return (
-    <a href={`#/pool/${pool.id}`} className={`stall ${kind}`}>
+    <a href={`#/pool/${pool.id}`} className={`stall ${lookOf(pool.id)}`}>
       <span className="stall-words">
         <span className="sign">{name}</span>
         <span>
@@ -84,11 +83,9 @@ function Board({ pool, mine, now }: { pool: Pool; mine: string | null; now: numb
           {own > 0 && `. You have ${own}.`}
         </span>
       </span>
-      <Goods
-        kind={kind}
+      <Shares
         shares={pool.shares}
-        sold={pool.sold}
-        mine={own}
+        holdings={pool.members.map(({ buyer, shares }) => ({ shares, name: "", mine: buyer === mine }))}
         label={`${pool.sold} of ${plural(pool.shares, "share")} taken`}
       />
     </a>

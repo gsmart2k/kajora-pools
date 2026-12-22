@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { canRefund, deadlineOf, phaseOf } from "../../../shared/pools.mjs";
-import { Goods, kindOf } from "../art/Goods";
 import { useApp } from "../lib/app-state";
 import { api } from "../lib/api";
 import { money, plural, splitTitle, when } from "../lib/format";
@@ -8,6 +7,7 @@ import { go } from "../lib/route";
 import type { Member, Pool } from "../lib/types";
 import { sha256Hex } from "../lib/wallet";
 import { AccountBar, Address, Awning, Button, Stepper } from "../ui/parts";
+import { Shares, lookOf, type Holding as ShareHolding } from "../ui/Shares";
 
 const MEMBER_STATE: Record<Member["state"], string> = {
   locked: "Money locked",
@@ -23,19 +23,24 @@ const DEADLINE: Record<string, string> = {
 };
 
 export function PoolScreen({ pool }: { pool: Pool }) {
-  const { now, me } = useApp();
+  const { now, me, nameOf } = useApp();
   const [wanted, setWanted] = useState(1);
   const [name, place] = splitTitle(pool.title);
-  const kind = kindOf(pool.title);
   const phase = phaseOf(pool, now);
   const deadline = deadlineOf(pool, now);
   const own = pool.members.find((member) => member.buyer === me?.address);
   const left = pool.shares - pool.sold;
   const choosing = phase === "open" && !own && me?.address !== pool.seller && me?.address !== pool.arbiter;
   const picked = choosing ? Math.min(wanted, left) : 0;
+  const holdings: ShareHolding[] = pool.members.map(({ buyer, shares }) => ({
+    shares,
+    name: nameOf(buyer) ?? "",
+    mine: buyer === me?.address,
+  }));
+  if (picked > 0) holdings.push({ shares: picked, name: "You", mine: true });
 
   return (
-    <div className={`pool ${kind}`}>
+    <div className={`pool ${lookOf(pool.id)}`}>
       <Awning />
       <section className="pool-art">
         <div className="bar">
@@ -48,11 +53,10 @@ export function PoolScreen({ pool }: { pool: Pool }) {
         <p>
           {place && `${place}. `}Sold by <Address value={pool.seller} midSentence />.
         </p>
-        <Goods
-          kind={kind}
+        <Shares
+          named
           shares={pool.shares}
-          sold={pool.sold + picked}
-          mine={own?.shares ?? picked}
+          holdings={holdings}
           label={`${pool.sold} of ${plural(pool.shares, "share")} taken`}
         />
         <div className="tally">

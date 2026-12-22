@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { encode } from "uqr";
 import { deadlineOf, phaseOf } from "../../../shared/pools.mjs";
-import { BullHead, kindOf } from "../art/Goods";
 import { useApp } from "../lib/app-state";
 import { api } from "../lib/api";
 import { money, plural, splitTitle, when } from "../lib/format";
@@ -61,7 +60,6 @@ export function Ticket({ pool, member }: { pool: Pool; member: Member }) {
               </span>
               {deadline !== null && phase === "ready" && <span>Collect by {when(deadline, now)}</span>}
             </div>
-            {kindOf(pool.title) === "cow" && <BullHead />}
           </div>
         </div>
         <div className={`stub ${collected ? "torn" : ""}`}>
