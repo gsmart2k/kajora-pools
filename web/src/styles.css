@@ -308,10 +308,18 @@ code {
 .market-head {
   padding: 14px 20px 26px;
 }
+.logo {
+  display: block;
+  width: 38px;
+  height: 38px;
+}
 .brand {
-  font-size: 19px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
   font-weight: 800;
-  color: var(--mango);
+  color: var(--white);
 }
 .market-head h1 {
   margin: 14px 0 16px;
@@ -339,15 +347,27 @@ code {
   padding: 18px 20px;
   text-decoration: none;
 }
+/* The size container sits outside the padding, so its width is the usable width. */
+.board {
+  min-width: 0;
+}
+.stall {
+  container-type: inline-size;
+}
 .stall-words {
+  flex: 1;
   display: grid;
   gap: 8px;
   min-width: 0;
   font-size: 16px;
   font-weight: 700;
 }
+/* Shrinks to fit the longest word beside the tickets, whatever people are splitting. */
 .stall-words .sign {
-  font-size: 54px;
+  --fit: calc((58cqi - 14px) / (var(--longest) * 0.46));
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+  font-size: min(54px, var(--fit));
   line-height: 0.82;
 }
 .red {
@@ -717,7 +737,7 @@ summary {
     font-size: 19px;
   }
   .stall-words .sign {
-    font-size: min(7vw, 96px);
+    font-size: min(7vw, 96px, var(--fit));
   }
   .pool {
     display: grid;

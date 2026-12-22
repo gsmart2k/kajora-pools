@@ -2,6 +2,7 @@ import { phaseOf } from "../../../shared/pools.mjs";
 import { useApp } from "../lib/app-state";
 import { money, plural, splitTitle } from "../lib/format";
 import type { Member, Pool } from "../lib/types";
+import { Logo } from "../ui/Logo";
 import { AccountBar } from "../ui/parts";
 import { Shares, lookOf } from "../ui/Shares";
 
@@ -25,14 +26,19 @@ export function Market() {
   const isOpen = (pool: Pool) => phaseOf(pool, now) === "open";
 
   const board = pools?.filter((pool) => isOpen(pool) || involved(pool)) ?? [];
-  board.sort((a, b) => Number(involved(b)) - Number(involved(a)) || Number(isOpen(b)) - Number(isOpen(a)));
+  // Yours first, then what's on sale. Demo pools lead, so a newcomer has one that can be finished alone.
+  const rank = (pool: Pool) => (involved(pool) ? 4 : 0) + (isOpen(pool) ? 2 : 0) + (pool.demo ? 1 : 0);
+  board.sort((a, b) => rank(b) - rank(a));
   const past = pools?.filter((pool) => !board.includes(pool)).slice(0, 6) ?? [];
 
   return (
     <div className="market">
       <header className="market-head">
         <div className="bar">
-          <span className="brand">Kajora</span>
+          <span className="brand">
+            <Logo />
+            Kajora
+          </span>
           <AccountBar />
         </div>
         <h1 className="sign">
@@ -72,12 +78,15 @@ export function Market() {
 function Board({ pool, mine, now }: { pool: Pool; mine: string | null; now: number }) {
   const phase = phaseOf(pool, now);
   const [name] = splitTitle(pool.title);
+  const longest = Math.max(...name.split(/\s+/).map((word) => word.length));
   const own = pool.members.find((member) => member.buyer === mine)?.shares ?? 0;
   const left = pool.shares - pool.sold;
   return (
     <a href={`#/pool/${pool.id}`} className={`stall ${lookOf(pool.id)}`}>
       <span className="stall-words">
-        <span className="sign">{name}</span>
+        <span className="sign" style={{ "--longest": longest } as React.CSSProperties}>
+          {name}
+        </span>
         <span>
           {phase === "open" ? `${money(pool.price)} a share, ${left} left` : STATUS[phase]}
           {own > 0 && `. You have ${own}.`}

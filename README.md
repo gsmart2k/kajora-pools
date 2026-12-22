@@ -1,3 +1,5 @@
+<img src="web/public/logo.svg" alt="Kajora logo: a K cut into three tickets" width="140">
+
 # Kajora Pools
 
 Strangers split one bulk purchase, and nobody has to hold the money.
