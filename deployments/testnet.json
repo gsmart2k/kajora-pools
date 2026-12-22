@@ -1,0 +1,69 @@
+{
+  "network": "testnet",
+  "token": "CAMI3C5YFIOGEPR5TZJZZ7UDH2XDZDWHEYYCOIOPTI3HIRJL4HCCI64A",
+  "tokenAsset": "KUSD:GA3WFCPWCOLUF6TYO37KZOC6UQHULQ3MG3MSFNMHCO5A5NWRQGO5YBWF",
+  "tokenTx": "2541318070b0550264d086ae3f291cfb74574bc65748bb571478c5f5e0300e97",
+  "wasmHash": "4c7e6fbeaba252b71b55237809f6f6610af949c9b3211aa02408153d43ca08ab",
+  "uploadTx": "0ed9ece4b01fed8f99927304151c6d7e044a43f3cbeba0331dd23f19d50defb4",
+  "contractId": "CAXHBYJQN2FAK2SWIHA5ILVVUSVNTF74BIAX2FMBRACEUJTZN3UPOP2D",
+  "deployTx": "ec9634892ba4c49a6eeb41b8fe7a9cc5f459b75b542f3fc2cfc7739b87a973ba",
+  "deployedAt": "2026-12-22T13:11:28.499Z",
+  "explorer": "https://stellar.expert/explorer/testnet/contract/CAXHBYJQN2FAK2SWIHA5ILVVUSVNTF74BIAX2FMBRACEUJTZN3UPOP2D",
+  "demo": {
+    "ranAt": "2026-12-22T13:14:59.778Z",
+    "pools": [
+      0,
+      1
+    ],
+    "steps": [
+      {
+        "step": "Ada opens the pool",
+        "tx": "c72cec72cbe2173732cd97801766852a0928c5955e2479f098d2edd8816c5673"
+      },
+      {
+        "step": "ada locks $50.00 for 2 share(s)",
+        "tx": "e84ed027d144fa473cb3f6cc364680633fb35a33b731d3cf8c086ec223c5c459"
+      },
+      {
+        "step": "bola locks $25.00 for 1 share(s)",
+        "tx": "47c499c307e9b4104b73a404833a32536afca053fbf193a7e30480ddafb81648"
+      },
+      {
+        "step": "chidi locks $25.00 for 1 share(s)",
+        "tx": "6ec854462a7f3feb238a81a2c9db5b5f09724ef8be21cd782b213b6c6b7abdee"
+      },
+      {
+        "step": "Seller marks the meat ready",
+        "tx": "6007c53d46a40dbbc068192180d853434d572aeea781ed54f4dbb1973e7972e8"
+      },
+      {
+        "step": "Seller redeems ada's code and is paid",
+        "tx": "4345d4b7c2844aae01f7f52be221ff0d656f498abe51677c1eede5414726a5fc"
+      },
+      {
+        "step": "Seller redeems bola's code and is paid",
+        "tx": "03b54b3cde9b9fa336333fdc0cefb2da4457c9c564feb68cd7a727047664c32e"
+      },
+      {
+        "step": "Chidi disputes his share",
+        "tx": "1cd6c1ae5aeac9f1e344d5482dcdb87ffefdf1022076e821d68ce08b45bc4650"
+      },
+      {
+        "step": "Arbiter splits it 70/30 in Chidi's favour",
+        "tx": "29ae33caa8111b04211ed7e470112c9323c36f044a758c60caa93325ca14909c"
+      },
+      {
+        "step": "Bola opens a pool with a two-minute deadline",
+        "tx": "a242566437da0c4fb664f30f463e37af906ede2b612460ea6d7ce583928e187b"
+      },
+      {
+        "step": "Bola locks $25.00",
+        "tx": "755614e0fa09fcedf51d90f5c6d9d6caea6f4179c0551ba43c9f22c25fa70855"
+      },
+      {
+        "step": "Bola takes the money back",
+        "tx": "c899bce0518bb9af1a5d65a77fd4ec09be79a41ce50d6eb30745d0be09b4afad"
+      }
+    ]
+  }
+}

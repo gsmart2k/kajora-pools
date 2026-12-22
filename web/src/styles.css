@@ -1,0 +1,736 @@
+:root {
+  --blood: #7a1216;
+  --mango: #ffb81c;
+  --leaf: #0b4a38;
+  --ink: #3a0609;
+  --white: #ffffff;
+  --sign: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  font-family: "Sofia Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--leaf);
+}
+p,
+h1,
+h2,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+a {
+  color: inherit;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.sign {
+  font-family: var(--sign);
+  font-weight: 900;
+  line-height: 0.86;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.small {
+  font-size: 15px;
+}
+.goods {
+  display: block;
+  overflow: visible;
+}
+.piece {
+  transition: fill 0.35s;
+}
+
+/* Shared pieces */
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+.bar > a,
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bar-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.bar-button::-webkit-details-marker {
+  display: none;
+}
+.account {
+  position: relative;
+}
+.account-menu {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  width: min(300px, 80vw);
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  background: var(--white);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  font-weight: 500;
+}
+code {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 16px;
+  border: 0;
+  background: var(--mango);
+  color: var(--ink);
+  font-family: var(--sign);
+  font-weight: 900;
+  font-size: 34px;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.button.line {
+  min-height: 52px;
+  border: 3px solid var(--blood);
+  background: var(--white);
+  color: var(--blood);
+}
+.button.line,
+.button.text {
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.25;
+  text-transform: none;
+}
+.button.text {
+  justify-content: flex-start;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.button:disabled,
+.stepper button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.stepper-label {
+  margin-right: auto;
+  font-size: 20px;
+  font-weight: 800;
+}
+.stepper button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 3px solid var(--blood);
+  background: var(--white);
+  color: var(--blood);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+}
+.stepper button:last-child {
+  background: var(--blood);
+  color: var(--white);
+}
+.stepper output {
+  width: 52px;
+  text-align: center;
+  font-size: 48px;
+}
+.notice {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(420px, calc(100vw - 32px));
+  min-height: 56px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 700;
+}
+.notice.problem {
+  justify-content: space-between;
+  background: var(--white);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+}
+.notice button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font-weight: 800;
+  text-decoration: underline;
+}
+.spinner {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border: 4px solid var(--mango);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: turn 0.9s linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.sheet {
+  width: min(420px, 100vw);
+  max-width: none;
+  margin: auto auto 0;
+  padding: 28px 22px 20px;
+  border: 0;
+  background: var(--white);
+  color: var(--ink);
+}
+.sheet[open] {
+  display: grid;
+  gap: 14px;
+}
+.sheet::backdrop {
+  background: rgb(20 4 6 / 0.72);
+}
+.sheet h2 {
+  font-size: 54px;
+}
+.splash,
+.plain {
+  min-height: 100dvh;
+  padding: 32px 20px;
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  max-width: 460px;
+  margin: 0 auto;
+  color: var(--white);
+}
+.splash .sign,
+.plain h1 {
+  font-size: 68px;
+}
+
+/* Market */
+.market {
+  color: var(--white);
+}
+.market-head {
+  padding: 14px 20px 26px;
+}
+.brand {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--mango);
+}
+.market-head h1 {
+  margin: 14px 0 16px;
+  font-size: 92px;
+  line-height: 0.8;
+}
+.market-head p {
+  max-width: 34ch;
+}
+.start {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 14px 18px 12px;
+  background: var(--mango);
+  color: var(--ink);
+  font-size: 32px;
+  text-decoration: none;
+}
+.stall {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 176px;
+  padding: 18px 20px;
+  text-decoration: none;
+}
+.stall-words {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.stall-words .sign {
+  font-size: 54px;
+  line-height: 0.82;
+}
+.stall .goods {
+  flex: none;
+  width: 42%;
+  max-height: 128px;
+}
+.stall.sack .goods {
+  width: 32%;
+}
+.cow {
+  background: var(--blood);
+  color: var(--white);
+}
+.sack {
+  background: var(--mango);
+  color: var(--ink);
+}
+.basket {
+  background: var(--white);
+  color: var(--leaf);
+}
+.crate {
+  background: #0f5e47;
+  color: var(--white);
+}
+.cow + .cow,
+.sack + .sack,
+.basket + .basket,
+.crate + .crate {
+  border-top: 3px solid var(--leaf);
+}
+.board-empty {
+  padding: 40px 20px;
+  background: var(--blood);
+  font-weight: 700;
+}
+.past {
+  padding: 24px 20px 32px;
+}
+.past h2,
+.desk h2,
+.people h2 {
+  font-size: 20px;
+  font-weight: 800;
+}
+.past a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  border-bottom: 2px solid rgb(255 255 255 / 0.25);
+  text-decoration: none;
+}
+
+/* Pool */
+.awning {
+  display: block;
+  width: 100%;
+  height: 58px;
+}
+/* The stripes need to stand out from every stall colour. */
+.awning .dyed {
+  fill: var(--mango);
+}
+.awning .plain-stripe {
+  fill: var(--white);
+}
+.sack .awning .dyed,
+.basket .awning .dyed {
+  fill: var(--blood);
+}
+.basket .awning .plain-stripe {
+  fill: var(--mango);
+}
+.pool-art {
+  padding: 4px 20px 20px;
+}
+.pool-art h1 {
+  margin: 8px 0 12px;
+  font-size: min(calc((100vw - 40px) / var(--letters) * 2.45), 112px);
+  line-height: 0.82;
+}
+.pool-art .goods {
+  width: 100%;
+  height: 246px;
+  margin: 22px 0 14px;
+}
+.tally > span:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.tally {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+}
+.tally .sign {
+  font-size: 72px;
+  line-height: 0.8;
+}
+.pool.cow .tally .sign,
+.pool.crate .tally .sign {
+  color: var(--mango);
+}
+.counter {
+  padding: 20px 20px 96px;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  background: var(--white);
+  color: var(--ink);
+}
+.pool.basket .counter {
+  border-top: 3px solid var(--leaf);
+}
+.deadline {
+  font-weight: 700;
+}
+.say {
+  font-size: 46px;
+}
+.desk,
+.people {
+  display: grid;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 3px solid var(--ink);
+}
+.desk fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.desk legend {
+  padding: 0 0 8px;
+}
+.people ul {
+  list-style: none;
+}
+.people li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 2px solid #ead9da;
+}
+
+/* Ticket */
+.ticket-page {
+  min-height: 100dvh;
+  padding: 14px 20px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--mango);
+}
+.ticket {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.ticket-top {
+  --edge: 100%;
+  padding: 22px 22px 24px;
+  background: var(--blood);
+  color: var(--white);
+  -webkit-mask: var(--notch);
+  mask: var(--notch);
+}
+.ticket-top,
+.stub {
+  --notch: radial-gradient(circle 13px at 0 var(--edge), transparent 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% var(--edge), transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
+}
+.ticket-top h1 {
+  font-size: min(calc((min(100vw, 460px) - 84px) / var(--letters) * 2.5), 88px);
+}
+.ticket-facts {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.ticket-facts > div {
+  display: grid;
+  gap: 2px;
+}
+.bull {
+  flex: none;
+  fill: var(--mango);
+}
+.stub {
+  --edge: 0%;
+  min-height: 372px;
+  padding: 24px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 4px dashed var(--mango);
+  background: var(--white);
+  -webkit-mask: var(--notch);
+  mask: var(--notch);
+  transform-origin: 0 0;
+  transition: transform 0.5s cubic-bezier(0.3, 0.9, 0.4, 1);
+}
+.stub > div {
+  margin: auto 0;
+  display: grid;
+  gap: 14px;
+}
+.stub .sign {
+  font-size: 58px;
+}
+.stub .button:not(.line) {
+  background: var(--blood);
+  color: var(--white);
+}
+.stub.torn {
+  min-height: 220px;
+  justify-content: center;
+  transform: translate(26px, 26px) rotate(7deg);
+}
+.stub.torn .sign {
+  color: var(--blood);
+  font-size: 72px;
+}
+.qr {
+  width: min(264px, 100%);
+  fill: var(--ink);
+}
+.ticket-foot {
+  width: 100%;
+  max-width: 420px;
+  margin: 18px auto 0;
+}
+.ticket:has(.torn) + .ticket-foot {
+  margin-top: 84px;
+}
+.ticket-foot .sign {
+  font-size: 52px;
+}
+
+/* Open a pool */
+.open-page {
+  min-height: 100dvh;
+  padding: 14px 20px 96px;
+  background: var(--mango);
+}
+.open-page > * {
+  max-width: 460px;
+}
+.open-page h1 {
+  margin: 8px 0 24px;
+  font-size: 84px;
+}
+.open-page form {
+  display: grid;
+  gap: 20px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+.field input {
+  width: 100%;
+  height: 54px;
+  padding: 0 14px;
+  border: 3px solid var(--ink);
+  background: var(--white);
+  font-size: 18px;
+  font-weight: 500;
+}
+.field input::placeholder {
+  color: #7d5b5d;
+}
+.field-problem {
+  color: #8c0b10;
+}
+.choice {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.choice legend {
+  padding: 0 0 6px;
+  font-weight: 700;
+}
+.choice label {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+}
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice span {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  padding: 0 12px;
+  border: 3px solid var(--ink);
+  font-weight: 800;
+}
+.choice input:checked + span {
+  background: var(--ink);
+  color: var(--mango);
+}
+.choice input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+summary {
+  min-height: 44px;
+  align-content: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+.open-page form > .button {
+  background: var(--blood);
+  color: var(--white);
+}
+
+@media (min-width: 860px) {
+  .market {
+    display: grid;
+    grid-template-columns: minmax(340px, 5fr) 7fr;
+    min-height: 100dvh;
+  }
+  .market-head {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    padding: 28px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .market-head .bar {
+    width: 100%;
+  }
+  .market-head h1 {
+    margin-top: auto;
+    font-size: min(12vw, 176px);
+  }
+  .market-head p {
+    font-size: 20px;
+  }
+  .stall {
+    min-height: 33.34dvh;
+    padding: 24px 48px;
+  }
+  .stall-words {
+    font-size: 19px;
+  }
+  .stall-words .sign {
+    font-size: min(7vw, 96px);
+  }
+  .stall .goods {
+    max-height: 24dvh;
+  }
+  .pool {
+    display: grid;
+    grid-template-columns: 7fr minmax(400px, 5fr);
+    grid-template-rows: auto 1fr;
+    min-height: 100dvh;
+  }
+  .awning {
+    grid-column: 1 / -1;
+    height: 70px;
+  }
+  .pool-art {
+    padding: 12px 48px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .pool-art h1 {
+    font-size: min(calc(52vw / var(--letters) * 2.3), 150px);
+  }
+  .pool-art .goods {
+    flex: 1;
+    height: auto;
+    min-height: 260px;
+    max-height: 48dvh;
+  }
+  .counter {
+    padding: 40px 44px 96px;
+  }
+  .pool.basket .counter {
+    border-top: 0;
+    border-left: 3px solid var(--leaf);
+  }
+  .ticket-page,
+  .open-page {
+    padding-inline: 48px;
+  }
+  .sheet {
+    margin: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece,
+  .stub {
+    transition: none;
+  }
+  .spinner {
+    animation-duration: 3s;
+  }
+}

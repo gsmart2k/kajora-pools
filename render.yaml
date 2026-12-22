@@ -1,0 +1,17 @@
+# Hosting on Render. KAJORA_KEYS is the content of .testnet-keys.json, pasted into
+# the dashboard. It is never stored in this repository.
+services:
+  - type: web
+    name: kajora-pools
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node server/index.mjs
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: KAJORA_KEYS
+        sync: false

@@ -1,0 +1,8 @@
+target/
+test_snapshots/
+.env
+.DS_Store
+node_modules/
+.testnet-keys.json
+*-log.txt
+dist/
